@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+
+
+
+
+
+
+
+
+    <script>
+    //1.Cú pháp khai báo mảng (Từ khóa = [phàn tu 1, phan tu 2,...])
+    //Các kiểu dữ liệu trong JS | string - number - object - boolean - undefined - null - NaN
+    const numbers = [1, 2, 3, 4, 5, 6];
+    const students = ["Nguyễn VĂn A", "Nguyễn VĂn B"] // "", '', ``
+    const products = [
+        {id: 1,
+            name:"A",
+            price: 10000,
+        },
+
+        {id: 2,
+            name:"B",
+            price: 20000,
+        },
+
+        {id: 3,
+            name:"C",
+            price: 30000,
+        },
+    ];
+
+
+    //2.Truy cập phần tử của mảng
+    //Chỉ sô tronh mảng: Bắt đầu từ vị trí 0
+    //Độ dài của mảng: sử dụng phương thức length. Ví dụ: const numberLength = numbers.length
+    //Lấy ra phần tử của mảng: ten_mang[vi_tri_can_lay]
+
+    //Lấy ra độ dài của mảng numbers
+    const numberLength = numbers.length;
+    console.log(`Độ dài của mảng numbers:${numberLength}`);
+    
+    //Lấy ra phần tử của mảng
+    console.log(`phần tử ở vị trí 4:${numbers[4]}`);
+    
+
+
+    //3.Thao tác duyệt mảng (Khi mảng có độ dài lớn)
+    //Các thông tin cần thiết: xác định độ dài của mảng, điều kiện dừng, vị trí bắt đầu, bước nhảy
+    //for(khoi_tao; dieu_kien; buoc nhay){}
+    for (let i = 0; i < numbers.length; i++) {
+        //Lấy ra từng phần tử của mảng dựa chỉ số (i)
+        //i = 0, 1, 2, 3, 4, 5
+
+        console.log(`Vị trí ${i} giá trị là ${numbers[i]}`);
+    }
+
+     for (let i = 0; i < products.length; i++) {
+        console.log(`Sản phẩm : ${products[i].name}`);
+        
+     };
+
+
+
+
+    //4.Thao tác làm việc với mảng (Thêm, Sửa , Xóa)
+    //4.1 Thao tác thêm phần tử vào mảng
+    //4.1.1 Thêm phần tử vào đầu mảng - unshift()
+    numbers.unshift(10, 20);
+    console.log(`numbers sau khi thêm phần tử vào đầu mảng : ${numbers}`);
+
+    //4.1.2 Thêm phần tử vào cuối - push()
+    numbers.push(31);
+    console.log(`numbers sau khi thêm phần tử vào cuối mảng : ${numbers}`);
+
+    //4.1.3 Thêm phần tử vào 1 vị trí cụ thể - splice()
+    numbers.splice(1, 0, 100);
+    console.log(`numbers sau khi thêm phần tử vào 1 vị trí cụ thể : ${numbers}`);
+    
+
+
+
+    //4.2 Thao tác sửa
+    numbers[2] = 30;
+    console.log(`numbers sau khi cập nhật : ${numbers}`);
+
+
+    //4.3 Thao tác xóa phần tử khỏi mảng 
+    //4.3.1 Xóa phần tử của đầu - shift()
+    numbers.shift();
+    console.log(`numbers sau khi xóa phần tử ở đầu: ${numbers}`);
+    
+    //4.3.2 Xóa phần tử ở 1 vị trí cụ thể - splice()
+    numbers.splice(1, 1);
+    console.log(`numbers sau khi xóa phần tử ở vị trí 1: ${numbers}`);
+
+
+
+    const renderProducts = () => {
+        products.forEach((product) => {
+            console.log(product);
+        });
+    };
+
+
+    const createProduct = () => {
+        const id = products.length + 1;
+        const name = "D";
+        const price = 40000;
+    
+
+    //Gom các dữ liệu rời rạc thành 1 đối tượng
+    const newProduct = {
+      id: id,
+      name: name,
+      price: price,  
+    };
+    products.unshift(newProduct);
+    console.log(`Thêm sản phẩm thành công`);
+    
+};
+
+//Hàm sửa sảm phẩm theo id
+const updateproduct = (id) => {
+    //Tìm kiếm phần tử theo id
+    const productIndex = products.findIndex((product) => product.id === id);//Không tìm thấy sẽ trả về -1
+    if(productIndex !== -1){
+        //nếu tìm thấy thì tiến hành sửa 
+        product[productIndex].name = "B";
+        product[productIndex].price = "20000";
+    }else{ 
+        //nếu không sẽ thông báo lỗi}
+        console.log(`Không tìm thấy sản phẩm`);
+        
+    }
+};
+
+
+//Hàm xóa phần tử theo vị trí chỉ định
+const deleteProduct = (index) => {
+    products.splice(index, 1);
+    console.log(`Xóa phần tử thành công`);
+    
+};
+
+
+
+
+
+     renderProducts();
+
+     createProduct();
+
+     renderProducts();
+
+     updateproduct(1);
+
+     renderProducts();
+
+     deleteProduct(2);
+
+     renderProducts();
+
+
+    
+    
+    
+    
+
+
+
+
+
+    </script>
+    
+</body>
+</html>
